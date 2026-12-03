@@ -54,6 +54,7 @@ use App\Http\Controllers\FM\BankClearanceController;
 use App\Http\Controllers\FM\BankReconciliationController;
 use App\Http\Controllers\FM\DashboardController;
 use App\Http\Controllers\SCM\FeatureReportController;
+use App\Http\Controllers\SCM\DashboardReportController;
 use App\Http\Controllers\CRM\CustomerController;
 use App\Http\Controllers\CRM\AccountReceivableController;
 use App\Http\Controllers\CRM\ApprovalController;
@@ -200,6 +201,15 @@ Route::group([
     Route::prefix('scm/v1')->group(function () {
         Route::resource('warehouse', WarehouseController::class);
         Route::resource('warehouse-manager', WarehouseManagerController::class);
+
+        Route::prefix('dashboard-report')->group(function () {
+            Route::get('monthly-forecasts', [DashboardReportController::class, 'getMonthlyForecasts']);
+            Route::get('top-suppliers', [DashboardReportController::class, 'getTopSuppliers']);
+            Route::get('invoice-materialcosts', [DashboardReportController::class, 'getInvoiceMaterialCosts']);
+            Route::get('most-produced-products', [DashboardReportController::class, 'getMostProducedProducts']);
+            Route::get('main-static-card', [DashboardReportController::class, 'getMainStaticCard']);
+            Route::get('other-static-card', [DashboardReportController::class, 'getOtherStaticCard']);
+        });
     });
 
     Route::prefix('hrms')->group(function () {
